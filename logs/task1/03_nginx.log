@@ -1,0 +1,33 @@
++ docker rm -f a2-nginx 2>/dev/null || true
++ docker run -d --name a2-nginx -p 8088:80     -v /home/assignments/wirelessnetworking/task1/nginx:/usr/share/nginx/html:ro     nginx
+36d9677c146fbd27cc02007a3e7384cc9f56e6ee46ce596cc0be4765b8058698
++ docker ps --filter name=a2-nginx
+CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS                                     NAMES
+36d9677c146f   nginx     "/docker-entrypoint.…"   2 seconds ago   Up 2 seconds   0.0.0.0:8088->80/tcp, [::]:8088->80/tcp   a2-nginx
++ curl -s http://localhost:8088 | head -40
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>COMP 40660 - Edge Computing Assignment</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1.5rem; color: #1a1a1a; }
+        h1 { color: #00467f; border-bottom: 3px solid #00467f; padding-bottom: 0.5rem; }
+        .card { background: #f4f7fa; padding: 1.25rem 1.5rem; border-radius: 8px; margin-top: 1.5rem; }
+        code { background: #e8eef4; padding: 2px 6px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>COMP 40660 - Advances in Wireless Networking</h1>
+    <h2>Assignment 2: Edge Computing</h2>
+
+    <div class="card">
+        <h3>Group members</h3>
+        <ul>
+            <li>Ciaran McDonnell - 21320201</li>
+        </ul>
+    </div>
+
+
+</body>
+</html>

@@ -10,6 +10,18 @@ LOG="$LOG_DIR/04_ml_offload.log"
 : > "$LOG"
 
 run() { echo "+ $*" | tee -a "$LOG"; eval "$@" 2>&1 | tee -a "$LOG"; }
+pause() {
+    [[ "${NO_PAUSE:-0}" == "1" ]] && return 0
+    echo
+    while true; do
+        read -n1 -r -p $'\033[1;33m── press y to continue, q to abort ──\033[0m ' k
+        echo
+        case "$k" in
+            y|Y) return 0 ;;
+            q|Q) echo "aborted"; exit 1 ;;
+        esac
+    done
+}
 
 cleanup() {
     docker rm -f a2-ml-server a2-ml-client >/dev/null 2>&1 || true
@@ -27,6 +39,7 @@ fi
 
 run "docker build -t a2-ml-server $HERE/server"
 run "docker build -t a2-ml-client $HERE/client"
+pause
 
 cleanup
 run "docker volume create a2-ml-sock"
@@ -50,11 +63,13 @@ for i in {1..60}; do
     sleep 0.5
 done
 run "docker logs a2-ml-server"
+pause
 
 run "docker run --rm --name a2-ml-client \
     --ipc=container:a2-ml-server \
     -v a2-ml-sock:/tmp/ipc_sock \
     a2-ml-client"
+pause
 
 run "docker logs a2-ml-server"
 

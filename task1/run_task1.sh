@@ -15,6 +15,18 @@ UBUNTU_IMAGE_TAG="$DH_USER/comp40660-edge-ubuntu:latest"
 
 log() { echo -e "\n\033[1;34m[task1]\033[0m $*"; }
 run() { echo "+ $*" | tee -a "$CURRENT_LOG"; eval "$@" 2>&1 | tee -a "$CURRENT_LOG"; }
+pause() {
+    [[ "${NO_PAUSE:-0}" == "1" ]] && return 0
+    echo
+    while true; do
+        read -n1 -r -p $'\033[1;33m── press y to continue, q to abort ──\033[0m ' k
+        echo
+        case "$k" in
+            y|Y) return 0 ;;
+            q|Q) echo "aborted"; exit 1 ;;
+        esac
+    done
+}
 
 CURRENT_LOG="$LOG_DIR/01_images.log"
 : > "$CURRENT_LOG"
@@ -22,6 +34,7 @@ log "Step 1: pulling and running hello-world, busybox, alpine"
 run "docker run --rm --name a2-hello hello-world"
 run "docker run --rm --name a2-busybox busybox echo 'hello from busybox'"
 run "docker run --rm --name a2-alpine  alpine     uname -a"
+pause
 
 CURRENT_LOG="$LOG_DIR/02_list_and_cleanup.log"
 : > "$CURRENT_LOG"
@@ -36,6 +49,7 @@ log "Removing the three demo images"
 run "docker rmi -f hello-world busybox alpine || true"
 log "Current image list"
 run "docker images"
+pause
 
 CURRENT_LOG="$LOG_DIR/03_nginx.log"
 : > "$CURRENT_LOG"
@@ -47,6 +61,7 @@ run "docker run -d --name a2-nginx -p 8088:80 \
 sleep 2
 run "docker ps --filter name=a2-nginx"
 run "curl -s http://localhost:8088 | head -40"
+pause
 
 CURRENT_LOG="$LOG_DIR/04_ubuntu_setup.log"
 : > "$CURRENT_LOG"
@@ -63,6 +78,7 @@ Group members:
 EOF'"
 run "docker exec a2-ubuntu bash -c 'ls -la /root/comp40660-edge && cat /root/comp40660-edge/members.txt'"
 run "docker exec a2-ubuntu which nano"
+pause
 
 CURRENT_LOG="$LOG_DIR/05_commit_push.log"
 : > "$CURRENT_LOG"

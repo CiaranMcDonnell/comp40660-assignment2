@@ -1,0 +1,100 @@
++ docker build -t a2-stats-server /home/assignments/wirelessnetworking/task2/offload_stats/server
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 265B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.85kB done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b
+#5 resolve docker.io/library/ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b 0.0s done
+#5 DONE 0.0s
+
+#6 [3/4] WORKDIR /app
+#6 CACHED
+
+#7 [2/4] RUN apt-get update -y  && apt-get install -y --no-install-recommends python3  && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [4/4] COPY stats_server.py /app/stats_server.py
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:a4512377618d33ef33b3eebbd4714bc7ff55cd9915ca7b1ea006f1336d8b6452 done
+#9 exporting config sha256:fc5bbff23b12ba4e0af145d69d51161aa424eb68222c8d3b584c7e5e3e68ccff done
+#9 exporting attestation manifest sha256:54d8f661df083489d7b7ebcff4c65c75ddcb64d496a40266c71c74d9d30a915d 0.0s done
+#9 exporting manifest list sha256:69515b664e8bd2ea84930d3e168595dca68292c24381b5787ba1d87e5c9f53d3 0.0s done
+#9 naming to docker.io/library/a2-stats-server:latest
+#9 naming to docker.io/library/a2-stats-server:latest done
+#9 unpacking to docker.io/library/a2-stats-server:latest 0.0s done
+#9 DONE 0.1s
++ docker build -t a2-stats-client /home/assignments/wirelessnetworking/task2/offload_stats/client
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 265B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.68kB done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b
+#5 resolve docker.io/library/ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b
+#5 resolve docker.io/library/ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] RUN apt-get update -y  && apt-get install -y --no-install-recommends python3  && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/4] WORKDIR /app
+#7 CACHED
+
+#8 [4/4] COPY stats_client.py /app/stats_client.py
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:692da5ef7ffd1d16ac3dbb38cb9b4ec6bf853fadbe468ca12828ad305040aa70 done
+#9 exporting config sha256:5af146a8c8a0ab4fe5f2fd4d524282c7fbced8e8b6588c62701b3338e7282984 done
+#9 exporting attestation manifest sha256:d4b00e3edef45054f282f1c37a24f3f829d78a6794379ef3b893a52da3ac5520 0.0s done
+#9 exporting manifest list sha256:d9578f493611f04a537a3981cde6d0d4e3442aa0a3ac3047e3aead85a4f2d3e5 0.0s done
+#9 naming to docker.io/library/a2-stats-client:latest done
+#9 unpacking to docker.io/library/a2-stats-client:latest done
+#9 DONE 0.1s
++ docker volume create a2-stats-sock
+a2-stats-sock
++ docker run -d --name a2-stats-server     --ipc=shareable     -v a2-stats-sock:/tmp/ipc_sock     a2-stats-server
+b896832b595a106cad523147589ce80686186a08f2ad4c612cf3e03c99ab9e6f
++ docker run --rm --name a2-stats-client     --ipc=container:a2-stats-server     -v a2-stats-sock:/tmp/ipc_sock     -e N_SAMPLES=60     a2-stats-client
+[ue] generated 60 samples
+[ue] first 10 = [48.271, 47.925, 48.664, 58.424, 48.469, 32.032, 53.988, 46.792, 47.396, 51.391]
+[ue] edge reply:
+     n        = 60
+     mean     = 50.1660
+     median   = 51.3495
+     stdev    = 10.1915
+     edge compute time  = 0.294 ms
+[ue] end-to-end round trip = 0.882 ms
++ docker logs a2-stats-server
+[edge] listening on /tmp/ipc_sock/stats.sock
+[edge] received op=stats n=60
+[edge] computed {'op': 'stats_result', 'n': 60, 'mean': 50.16596666666667, 'median': 51.3495, 'stdev': 10.191488558214752, 'elapsed_ms': 0.2940576523542404}

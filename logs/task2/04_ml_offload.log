@@ -1,0 +1,114 @@
++ docker build -t a2-ml-server /home/assignments/wirelessnetworking/task2/offload_ml/server
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.08kB done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 4.18kB done
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/python:3.11-slim@sha256:6d85378d88a19cd4d76079817532d62232be95757cb45945a99fec8e8084b9c2
+#6 resolve docker.io/library/python:3.11-slim@sha256:6d85378d88a19cd4d76079817532d62232be95757cb45945a99fec8e8084b9c2 0.0s done
+#6 DONE 0.0s
+
+#7 [3/6] WORKDIR /app
+#7 CACHED
+
+#8 [5/6] RUN curl -fsSL -o model.tgz       https://storage.googleapis.com/download.tensorflow.org/models/tflite_11_05_08/mobilenet_v2_1.0_224_quant.tgz   && tar -xzf model.tgz mobilenet_v2_1.0_224_quant.tflite   && mv mobilenet_v2_1.0_224_quant.tflite model.tflite   && rm model.tgz   && curl -fsSL -o labels.txt       https://storage.googleapis.com/download.tensorflow.org/data/ImageNetLabels.txt
+#8 CACHED
+
+#9 [2/6] RUN apt-get update -y  && apt-get install -y --no-install-recommends curl  && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [4/6] RUN pip install --no-cache-dir       numpy==1.26.4       Pillow==11.3.0       tflite-runtime==2.14.0
+#10 CACHED
+
+#11 [6/6] COPY ml_server.py /app/ml_server.py
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:3828fc728a1b7096d450e7f37b8409569a42339ee4ea158512c43b8654ec1c85 done
+#12 exporting config sha256:d992016cdb2e6ae42164c4c411bcca1c8873f123066374dc170e847e43021700 done
+#12 exporting attestation manifest sha256:8795395cbeed93f1f597a5e65c57f88a22b9e0d063850b46d664cc3f514f3e48 0.0s done
+#12 exporting manifest list sha256:581c37345a48955677728e79a4059d6d6a8f35c8e73dbb2b82ed58b514cb018a
+#12 exporting manifest list sha256:581c37345a48955677728e79a4059d6d6a8f35c8e73dbb2b82ed58b514cb018a 0.0s done
+#12 naming to docker.io/library/a2-ml-server:latest done
+#12 unpacking to docker.io/library/a2-ml-server:latest 0.0s done
+#12 DONE 0.1s
++ docker build -t a2-ml-client /home/assignments/wirelessnetworking/task2/offload_ml/client
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 181B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.11-slim@sha256:6d85378d88a19cd4d76079817532d62232be95757cb45945a99fec8e8084b9c2
+#4 resolve docker.io/library/python:3.11-slim@sha256:6d85378d88a19cd4d76079817532d62232be95757cb45945a99fec8e8084b9c2 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 63.34kB done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] COPY ml_client.py /app/ml_client.py
+#7 CACHED
+
+#8 [4/4] COPY sample.jpg   /app/sample.jpg
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:472ca5f21db45e3622d966f733d1a6f475dbacfee915850b0a51368dd004156f done
+#9 exporting config sha256:a61496f67b766579869e5176a581cf8fbc50f3336f3bbb5a3e41a69263278f90 done
+#9 exporting attestation manifest sha256:baf264087a51912e500e819f1464e5df872195e274d6a3388322dc50c14aade0
+#9 exporting attestation manifest sha256:baf264087a51912e500e819f1464e5df872195e274d6a3388322dc50c14aade0 0.0s done
+#9 exporting manifest list sha256:b5f54948dc18d25e06b110c99e8e814572fd9b8c5157d94751aa04b41bb45da2 0.0s done
+#9 naming to docker.io/library/a2-ml-client:latest done
+#9 unpacking to docker.io/library/a2-ml-client:latest done
+#9 DONE 0.1s
++ docker volume create a2-ml-sock
+a2-ml-sock
++ docker run -d --name a2-ml-server     --ipc=shareable     -v a2-ml-sock:/tmp/ipc_sock     a2-ml-server
+e87c3ba346184d957233965b641363da0f3f3211873ba8f2662b77a926f2bcdf
++ docker logs a2-ml-server
+[edge-ml] loading model...
+[edge-ml] model ready, 1001 labels
+[edge-ml] listening on /tmp/ipc_sock/ml.sock
++ docker run --rm --name a2-ml-client     --ipc=container:a2-ml-server     -v a2-ml-sock:/tmp/ipc_sock     a2-ml-client
+[ue] offloading 61306 B image to edge...
+[ue] classification results from edge:
+   1. military uniform                         conf=0.702
+   2. racket                                   conf=0.529
+   3. suit                                     conf=0.518
+[ue] edge compute       = 158.313 ms
+[ue] end-to-end round   = 159.177 ms
+[ue] transport overhead = 0.864 ms
++ docker logs a2-ml-server
+[edge-ml] loading model...
+[edge-ml] model ready, 1001 labels
+[edge-ml] listening on /tmp/ipc_sock/ml.sock
+[edge-ml] received image (61306 B)
+[edge-ml] {'op': 'classify_result', 'top_k': [{'label': 'military uniform', 'confidence': 0.7019607843137254}, {'label': 'racket', 'confidence': 0.5294117647058824}, {'label': 'suit', 'confidence': 0.5176470588235295}], 'edge_compute_ms': 158.313, 'model': 'mobilenet_v2_1.0_224_quant'}

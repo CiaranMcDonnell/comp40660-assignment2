@@ -1,0 +1,93 @@
++ docker build -t a2-ipc-server /home/assignments/wirelessnetworking/task2/ipc/server
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 335B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.09kB done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b
+#5 resolve docker.io/library/ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] RUN apt-get update -y  && apt-get install -y --no-install-recommends python3  && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/4] WORKDIR /app
+#7 CACHED
+
+#8 [4/4] COPY ipc_server.py /app/ipc_server.py
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:c59a09d667b2caa7ffc6f7bc7139e2a9b7a0a6b5993bd3d1fa54362a516a0851 done
+#9 exporting config sha256:aca34925511288a2600f5364bba64c1dd39c274b133f740b684a1e4aaf242127 done
+#9 exporting attestation manifest sha256:ecc65c5f8499e7f4b9cb194d0e90bceda1f3fc0deed05c5650c318c95381f95f 0.0s done
+#9 exporting manifest list sha256:45d9b6bd5ee052775b1614aa0d48eab9bb26010dd7f37f07691c53615a58f135 0.0s done
+#9 naming to docker.io/library/a2-ipc-server:latest done
+#9 unpacking to docker.io/library/a2-ipc-server:latest done
+#9 DONE 0.1s
++ docker build -t a2-ipc-client /home/assignments/wirelessnetworking/task2/ipc/client
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 262B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 923B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b
+#5 resolve docker.io/library/ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] RUN apt-get update -y  && apt-get install -y --no-install-recommends python3  && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/4] WORKDIR /app
+#7 CACHED
+
+#8 [4/4] COPY ipc_client.py /app/ipc_client.py
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:1d03203673ee9675c3d764d5b3333780331d555e53f0edcfad2f1b41f9ed20ca done
+#9 exporting config sha256:ac0498f5a81c61169edd33a9571cb77d8e58cfb837604c5ef5d567ca6227c6a6 done
+#9 exporting attestation manifest sha256:7e61b69189a896eaffc57f0794b23e477dabeed2c8878b320224103075a4479e 0.0s done
+#9 exporting manifest list sha256:38cbe33ec30fe8232be97c2e6eb9ccc3c38353e587d56914dd687443041acaf8 0.0s done
+#9 naming to docker.io/library/a2-ipc-client:latest
+#9 naming to docker.io/library/a2-ipc-client:latest done
+#9 unpacking to docker.io/library/a2-ipc-client:latest 0.0s done
+#9 DONE 0.1s
++ docker volume create a2-ipc-sock
+a2-ipc-sock
++ docker run -d --name a2-ipc-server     --ipc=shareable     -v a2-ipc-sock:/tmp/ipc_sock     a2-ipc-server
+ee32e1ebcfff6d5204d6cba5ef4bddc716f21f1f69afad72549ab79df0fdfaa8
++ docker logs a2-ipc-server
+[server] listening on /tmp/ipc_sock/ipc.sock
++ docker run --rm --name a2-ipc-client     --ipc=container:a2-ipc-server     -v a2-ipc-sock:/tmp/ipc_sock     -e IPC_MESSAGE='hello from the UE container'     a2-ipc-client
+[client] sent: hello from the UE container
+[client] reply: ack:hello from the UE container
++ docker logs a2-ipc-server
+[server] listening on /tmp/ipc_sock/ipc.sock
+[server] received: hello from the UE container

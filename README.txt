@@ -36,8 +36,8 @@ Task 2.4 - Scenario B (MobileNetV2 image classification offload):
 
 GitHub repository
 -----------------
-Full source (scripts, Dockerfiles, Python, design-doc Typst source, run logs):
-    https://github.com/CiaranMcDonnell/comp40660-edge-assignment
+Full source (scripts, Dockerfiles, Python, compiled design PDF, run logs):
+    https://github.com/CiaranMcDonnell/comp40660-assignment2
 
 
 Task 1 image contents
@@ -66,7 +66,6 @@ Repository layout
         offload_stats/           Task 2.3 Scenario A - statistics offload
         offload_ml/              Task 2.4 Scenario B - MobileNetV2 inference
     design-doc/
-        design.typ                   Design document (Typst source)
         design.pdf                   Compiled 6-page PDF (Brightspace submission)
     scripts/push_all_images.sh   Helper - tag + push every Task 2 image
     logs/                        Captured terminal output from each demo run
@@ -76,8 +75,8 @@ How to reproduce
 ----------------
 Requirements: Docker Engine >= 24, curl, ~1 GB free disk, internet access.
 
-    git clone https://github.com/CiaranMcDonnell/comp40660-edge-assignment.git
-    cd comp40660-edge-assignment
+    git clone https://github.com/CiaranMcDonnell/comp40660-assignment2.git
+    cd comp40660-assignment2
 
     # Task 1 (pulls hello-world/busybox/alpine/nginx/ubuntu,
     #          builds and pushes the committed Ubuntu image).

@@ -1,0 +1,9 @@
++ docker commit -m 'COMP40660 edge assignment - Task 1' -a 'Ciaran McDonnell' a2-ubuntu cmd000/comp40660-edge-ubuntu:latest
+sha256:302776961a831248dde89bbf41fc6dff02c4332f9b3d1ee0db0d6ff425e05330
++ docker images | head -5
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                                     ID             DISK USAGE   CONTENT SIZE   EXTRA
+a2-ipc-client:latest                      f3e70e146dbe        174MB         42.8MB        
+a2-ipc-server:latest                      c34a3f0149a0        174MB         42.8MB        
+a2-ml-client:latest                       3fe654edf098        186MB         45.5MB        
+a2-ml-server:latest                       d5f70d68aae2        368MB         89.6MB        

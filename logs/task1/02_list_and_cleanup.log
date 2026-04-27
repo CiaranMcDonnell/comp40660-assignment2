@@ -1,0 +1,65 @@
++ docker ps -a
+CONTAINER ID   IMAGE                                     COMMAND                  CREATED          STATUS                 PORTS                                         NAMES
+9f0dcf6ffb7c   ms-365-mcp-server                         "node dist/index.js …"   35 minutes ago   Up 35 minutes          0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   ms365-mcp
+980b9ecb3fae   opt-iiesms-blue                           "docker-entrypoint.s…"   2 hours ago      Up 2 hours (healthy)                                                 iiesms-blue
+bea0ce938d39   ghcr.io/moghtech/komodo-periphery:2.1.2   "entrypoint.sh perip…"   3 hours ago      Up 3 hours             8120/tcp                                      komodo-periphery-1
+cf0c1e7522f2   ghcr.io/moghtech/komodo-core:2.1.2        "entrypoint.sh core"     3 hours ago      Up 3 hours             127.0.0.1:9120->9120/tcp                      komodo-core-1
+6e3eecdc2d19   mongo:7                                   "docker-entrypoint.s…"   3 hours ago      Up 3 hours             27017/tcp                                     komodo-mongo-1
+1d00138b4307   opt-personalsite-blue                     "docker-entrypoint.s…"   4 days ago       Up 4 days (healthy)                                                  personalsite-blue
+b57aa6b29249   opt-phoenix-green                         "docker-entrypoint.s…"   10 days ago      Up 10 days (healthy)                                                 phoenix-green
+6c5927bb82f0   ghcr.io/cedya77/aiometadata:latest        "node dist/server.js"    2 weeks ago      Up 2 weeks (healthy)   127.0.0.1:3232->3232/tcp                      aiometadata
+a2a96e95944c   redis:latest                              "docker-entrypoint.s…"   3 weeks ago      Up 3 weeks (healthy)   6379/tcp                                      aiometadata_redis
+9ae3c28f5717   opt-safetyequipment-green                 "docker-entrypoint.s…"   3 weeks ago      Up 3 weeks (healthy)                                                 safetyequipment-green
+c20e72c3eae7   ghcr.io/viren070/aiostreams:latest        "/nodejs/bin/node /a…"   3 weeks ago      Up 13 days (healthy)   3000/tcp, 127.0.0.1:3004->3004/tcp            aiostreams
+e2ca1ebde20b   grafana/promtail:3.4.2                    "/usr/bin/promtail -…"   4 weeks ago      Up 2 weeks                                                           promtail
+612a2c2d3a7e   prom/node-exporter:v1.9.0                 "/bin/node_exporter …"   5 weeks ago      Up 5 weeks                                                           node-exporter
+d1a4baa5b440   wywywywy/docker_stats_exporter:latest     "npm start"              5 weeks ago      Up 5 weeks             127.0.0.1:9487->9487/tcp                      docker-exporter
+4936b87818bc   grafana/loki:3.4.2                        "/usr/bin/loki -conf…"   5 weeks ago      Up 4 weeks             127.0.0.1:3100->3100/tcp                      loki
+e0d05edc2368   prom/prometheus:v3.2.1                    "/bin/prometheus --c…"   5 weeks ago      Up 5 weeks                                                           prometheus
+a964eb03ccbd   grafana/grafana:11.5.2                    "/run.sh"                5 weeks ago      Up 2 weeks             3000/tcp, 127.0.0.1:3005->3005/tcp            grafana
++ docker ps -a --filter 'name=a2-' --format '{{.ID}}' | xargs -r docker rm -f
++ docker rmi -f hello-world busybox alpine || true
+Untagged: hello-world:latest
+Deleted: sha256:f9078146db2e05e794366b1bfe584a14ea6317f44027d10ef7dad65279026885
+Untagged: busybox:latest
+Deleted: sha256:1487d0af5f52b4ba31c7e465126ee2123fe3f2305d638e7827681e7cf6c83d5e
+Untagged: alpine:latest
+Deleted: sha256:5b10f432ef3da1b8d4c7eb6c487f2f5a8f096bc91145e68878dd4a5019afde11
++ docker images
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                                     ID             DISK USAGE   CONTENT SIZE   EXTRA
+a2-ipc-client:latest                      f3e70e146dbe        174MB         42.8MB        
+a2-ipc-server:latest                      c34a3f0149a0        174MB         42.8MB        
+a2-ml-client:latest                       3fe654edf098        186MB         45.5MB        
+a2-ml-server:latest                       d5f70d68aae2        368MB         89.6MB        
+a2-stats-client:latest                    f1f5cd009a4a        174MB         42.8MB        
+a2-stats-server:latest                    016c2bda841d        174MB         42.8MB        
+cmd000/comp40660-edge-ubuntu:latest       3157221192f7        225MB           73MB        
+ghcr.io/cedya77/aiometadata:latest        3743fe5a77fd        680MB          131MB   U    
+ghcr.io/moghtech/komodo-core:2.1.2        8a7dbba232e4       1.04GB          280MB   U    
+ghcr.io/moghtech/komodo-periphery:2.1.2   8ac9f2ef9c14        624MB          167MB   U    
+ghcr.io/viren070/aiostreams:latest        40ae879491ad        323MB         71.4MB   U    
+grafana/grafana:11.5.2                    8b37a2f028f1        744MB          151MB   U    
+grafana/loki:3.4.2                        58a6c186ce78        151MB         35.4MB   U    
+grafana/promtail:3.4.2                    c6e9a987ca08        277MB         65.8MB   U    
+mongo:7                                   43fddee7e532       1.19GB          297MB   U    
+ms-365-mcp-server:latest                  9ecdc4327801        372MB         77.6MB   U    
+nginx:latest                              7f0adca1fc6c        240MB         65.8MB        
+opt-iiesms-blue:latest                    5092a441e8c1        397MB         94.2MB   U    
+opt-iiesms-green:latest                   0c8027a636f2        396MB         93.9MB        
+opt-iiesms:latest                         d5726c34589d        395MB         92.3MB        
+opt-personalsite-blue:latest              b8c48454eb9a        344MB         82.5MB   U    
+opt-personalsite-green:latest             30ab7ba5add6        344MB         82.3MB        
+opt-personalsite:latest                   9a2e8e5cdd0b        346MB         82.4MB        
+opt-phoenix-blue:latest                   2f92a2d6da58        386MB         90.5MB        
+opt-phoenix-green:latest                  968915962703        386MB         90.5MB   U    
+opt-phoenix:latest                        c56a59177480        375MB         87.8MB        
+opt-safetyequipment-blue:latest           bb7c7024ad7e        399MB         99.8MB        
+opt-safetyequipment-green:latest          38eeb361a5ad        399MB         99.8MB   U    
+prom/node-exporter:v1.9.0                 c99d7ee4d12a       40.8MB         12.9MB   U    
+prom/prometheus:v3.2.1                    6927e0919a14        415MB          117MB   U    
+redis:latest                              009cc37796fb        204MB         55.3MB   U    
+safety-equipment-safetyequipment:latest   4265ec123d21        376MB           87MB        
+ubuntu:22.04                              962f6cadeae0        119MB         31.7MB        
+ubuntu:24.04                              c4a8d5503dfb        119MB         31.7MB        
+wywywywy/docker_stats_exporter:latest     1e56d63987bb        193MB           46MB   U    
